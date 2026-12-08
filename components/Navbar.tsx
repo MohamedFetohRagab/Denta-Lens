@@ -12,7 +12,7 @@ const navLinks: { name: string; href: string }[] = [
 const Navbar = () => {
   const pathname = usePathname();
   return (
-    <header className="flex justify-center mt-5">
+    <header className="flex justify-center fixed top-5 left-[50%] translate-x-[-50%]">
       <nav className="w-125 rounded-4xl p-3 flex justify-evenly bg-ink-black">
         <Link
           href="home"

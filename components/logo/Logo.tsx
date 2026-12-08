@@ -1,12 +1,11 @@
-import React from "react";
-
-const Logo = () => {
+const Logo = ({ className }: { className?: string }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 100 100"
       width="24"
       height="24"
+      className={className}
     >
       <g id="dentalens-d-mark" transform="translate(8, 4)">
         <path

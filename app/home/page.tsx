@@ -1,3 +1,3 @@
 export default function Main() {
-  return <main>Hello There its the Mian</main>;
+  return <main className="pt-22">Hello There its the Mian</main>;
 }
