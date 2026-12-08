@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/Ui/Navbar";
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Logo from "./logo/Logo";
+import Logo from "../logo/Logo";
 
 const navLinks: { name: string; href: string }[] = [
   { name: "Home", href: "/home" },
@@ -12,8 +12,8 @@ const navLinks: { name: string; href: string }[] = [
 const Navbar = () => {
   const pathname = usePathname();
   return (
-    <header className="flex justify-center fixed top-5 left-[50%] translate-x-[-50%]">
-      <nav className="w-125 rounded-4xl p-3 flex justify-evenly bg-ink-black">
+    <header className="flex justify-center fixed top-5 left-[50%] translate-x-[-50%] w-full">
+      <nav className="md:w-125 rounded-4xl p-3 flex justify-evenly bg-ink-black sm:w-full w-full">
         <Link
           href="home"
           className="flex items-center text-cream font-bold text-[18px] cursor-pointer"
