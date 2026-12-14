@@ -1,10 +1,10 @@
 import LoginForm from "@/components/Ui/LoginForm";
-
+export const metadata = { title: "Login" };
 const page = () => {
   return (
-    <main className="min-h-screen flex justify-center items-center login-bg">
+    <div className="-mt-24 -mx-4  min-h-screen w-screen login-bg flex items-center justify-center pt-24 px-4 pb-10">
       <LoginForm />
-    </main>
+    </div>
   );
 };
 

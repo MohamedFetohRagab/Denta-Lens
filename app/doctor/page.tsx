@@ -23,7 +23,7 @@ const page = () => {
     },
   ];
   return (
-    <div className="mt-5 p-5 flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
       <div className="doc-info p-2 border border-ink-black text-[18px]">
         Hello Dr {`Doctor name`}
       </div>

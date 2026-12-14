@@ -3,7 +3,8 @@
 import Logo from "@/components/logo/Logo";
 import RadioBtn from "@/components/Ui/RadioBtn";
 import Link from "next/link";
-import { FaLock } from "react-icons/fa6";
+import { useState } from "react";
+import { FaLock, FaEye, FaEyeSlash } from "react-icons/fa6";
 import { IoPerson } from "react-icons/io5";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,6 +28,7 @@ const loginSchema = z.object({
 export type LoginFormValues = z.infer<typeof loginSchema>;
 
 const LoginForm = () => {
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -43,28 +45,28 @@ const LoginForm = () => {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="flex flex-col gap-2 bg-white rounded-md w-fit p-6 ring-1 login-card "
+      className="flex flex-col gap-3 bg-white rounded-3xl w-fit p-6 ring-1 ring-black/5 shadow-xl shadow-black/10 login-card"
     >
       <div className="flex flex-col text-center items-center gap-2">
         <div className="login-logo">
           <Logo className="w-12 h-12" />
         </div>
         <div>
-          <h1 className="text-4xl font-bold text-ink-black">Welcome Back </h1>
-          <p className="text-ink-black">Sign In To Dentaflow</p>
+          <h1 className="text-4xl font-bold text-ink-black">Welcome back</h1>
+          <p className="text-ink-black/60">Sign in to DentaLens</p>
         </div>
       </div>
       <div className="flex flex-col gap-1">
         <label htmlFor="username" className="font-bold">
           Username
         </label>
-        <div className="flex bg-cream items-center rounded-lg p-1 pl-3 border border-[#ddd]">
-          <IoPerson size={22} />
+        <div className="flex bg-white items-center rounded-lg p-1 pl-3 border border-[#c9d6d2] focus-within:border-[#538d97] focus-within:ring-2 focus-within:ring-[#538d97]/25 transition">
+          <IoPerson size={20} className="text-ink-black/60 shrink-0" />
           <input
             type="text"
             {...register("username")}
-            className="bg-cream p-1 pl-2 border-none outline-none w-full"
-            placeholder="Enter Your Username"
+            className="bg-transparent p-1 pl-2 border-none outline-none w-full placeholder:text-ink-black/40"
+            placeholder="Enter your username"
           />
         </div>
         {errors.username && (
@@ -72,24 +74,34 @@ const LoginForm = () => {
         )}
       </div>
       <div className="flex flex-col gap-1">
-        <label htmlFor="password" className="font-bold">
-          Password
-        </label>
-        <div className="flex bg-cream items-center rounded-lg p-1 pl-3 border border-[#ddd]">
-          <FaLock size={22} />
+        <div className="flex justify-between items-center">
+          <label htmlFor="password" className="font-bold">
+            Password
+          </label>
+        </div>
+        <div className="flex bg-white items-center rounded-lg p-1 pl-3 pr-2 border border-[#c9d6d2] focus-within:border-[#538d97] focus-within:ring-2 focus-within:ring-[#538d97]/25 transition">
+          <FaLock size={18} className="text-ink-black/60 shrink-0" />
           <input
-            type="password"
+            type={showPassword ? "text" : "password"}
             {...register("password")}
-            className="bg-cream p-1 pl-2 border-none outline-none w-full"
-            placeholder="Enter Your Password"
+            className="bg-transparent p-1 pl-2 border-none outline-none w-full placeholder:text-ink-black/40"
+            placeholder="Enter your password"
           />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="text-ink-black/50 hover:text-ink-black cursor-pointer shrink-0"
+            aria-label="Toggle password visibility"
+          >
+            {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+          </button>
         </div>
         {errors.password && (
           <p className="text-red-600 text-sm">{errors.password.message}</p>
         )}
       </div>
       <div className="flex flex-col gap-1">
-        <div className="flex p-1 gap-2">
+        <div className="grid grid-cols-3 gap-2 p-1">
           <RadioBtn value="doctor" {...register("role")} />
           <RadioBtn value="receptionist" {...register("role")} />
           <RadioBtn value="patient" {...register("role")} />
@@ -100,17 +112,17 @@ const LoginForm = () => {
       </div>
       <button
         disabled={isSubmitting}
-        className="bg-[#538d97] p-2 text-cream rounded-full hover:bg-[#172b3a] duration-100 cursor-pointer login-btn"
+        className="bg-[#538d97] p-2 text-cream font-semibold rounded-full hover:bg-[#172b3a] transition duration-300 cursor-pointer login-btn"
       >
         Login
       </button>
       <div className="flex gap-1 justify-center">
-        <span>New To DentaLens ?</span>
+        <span>New to DentaLens?</span>
         <Link
           href={""}
           className="hover:underline underline-offset-2 text-[#0d7a6e] font-bold"
         >
-          Create an Account
+          Book an appointment
         </Link>
       </div>
     </form>

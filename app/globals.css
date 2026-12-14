@@ -1,6 +1,5 @@
 @import "tailwindcss";
-:root {
-}
+
 @theme {
   --color-green: #0e766d;
   --color-semigray: #ccc;
@@ -70,4 +69,6 @@
   padding: 10px;
   border-radius: 50%;
   box-shadow: 0 0 10px 5px #0d7a6e;
+  display: grid;
+  place-items: center;
 }
