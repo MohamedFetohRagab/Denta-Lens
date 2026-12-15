@@ -19,7 +19,10 @@ const RadioBtn = forwardRef<HTMLInputElement, IProps>(
           {...props}
           ref={ref}
         />
-        <label htmlFor={value} className="role-card flex flex-col items-center">
+        <label
+          htmlFor={value}
+          className="role-card flex flex-col items-center text-sm md:text-[16]"
+        >
           {value.toLowerCase() === "doctor" ? (
             <FaUserDoctor size={32} />
           ) : value.toLowerCase() === "patient" ? (
