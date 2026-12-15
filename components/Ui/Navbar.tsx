@@ -6,7 +6,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import Logo from "../logo/Logo";
 
 const navLinks: { name: string; href: string }[] = [
-  { name: "Home", href: "/home" },
+  { name: "Home", href: "/" },
   {
     name: "Caries Detection",
     href: "/ai-detection",
@@ -44,8 +44,8 @@ const Navbar = () => {
         >
           {navLinks.map((link) => {
             const isActive =
-              link.href === "/home"
-                ? pathname === "/home"
+              link.href === "/"
+                ? pathname === "/"
                 : pathname.startsWith(link.href);
 
             return (

@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation";
-
+export const metadata = { title: "Home" };
 export default function Home() {
-  redirect("home");
+  return <main>Hello There its the Mian</main>;
 }

@@ -14,7 +14,7 @@ type Props = {
 };
 
 const btn =
-  "flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 text-[13px] sm:text-base font-semibold rounded-full transition duration-300 cursor-pointer whitespace-nowrap";
+  "flex-1 sm:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 text-[13px] sm:text-[16px] font-semibold rounded-full transition duration-300 cursor-pointer whitespace-nowrap";
 
 const ActionButtons = ({
   hasImage,
@@ -26,7 +26,7 @@ const ActionButtons = ({
   onReset,
 }: Props) => {
   return (
-    <div className="flex gap-2 sm:gap-3 justify-center items-stretch sm:items-center w-full">
+    <div className="flex gap-3 justify-center items-stretch sm:items-center w-full flex-wrap">
       <button
         onClick={onDetect}
         disabled={!hasImage || isLoading}

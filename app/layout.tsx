@@ -1,3 +1,4 @@
+import Navbar from "@/components/Ui/Navbar";
 import { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -5,8 +6,8 @@ export const metadata: Metadata = {
     default: "DentaLens",
     template: "%s | DentaLens",
   },
+  icons: { icon: "/dentalens.svg" },
 };
-import Navbar from "@/components/Ui/Navbar";
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">

@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { FaCloudArrowUp } from "react-icons/fa6";
 import CameraPreview from "@/components/ai-detection/CameraPreview";
@@ -145,7 +144,7 @@ const AiDetectionPage = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-6rem)] flex flex-col items-center px-4 pb-10">
+    <div className="min-h-[calc(100vh-6rem)] flex flex-col items-center pb-10">
       <div className="text-center mb-6">
         <h1 className="text-4xl font-bold text-ink-black">
           AI Caries Detection
