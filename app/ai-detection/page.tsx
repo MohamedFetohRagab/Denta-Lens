@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FaCamera } from "react-icons/fa";
-import {
-  FaCloudArrowUp,
-  FaMagnifyingGlass,
-  FaRotateRight,
-} from "react-icons/fa6";
+import { FaCloudArrowUp } from "react-icons/fa6";
+import CameraPreview from "@/components/ai-detection/CameraPreview";
+import ActionButtons from "@/components/ai-detection/ActionButtons";
 
 const AiDetectionPage = () => {
   const [image, setImage] = useState<File | null>(null);
@@ -19,6 +16,9 @@ const AiDetectionPage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [facingMode, setFacingMode] = useState<"environment" | "user">(
+    "environment",
+  );
 
   const handleFile = (file: File | undefined) => {
     if (!file) return;
@@ -67,7 +67,14 @@ const AiDetectionPage = () => {
     }
   };
 
+  const stopCamera = () => {
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    setIsCameraOpen(false);
+  };
+
   const handleReset = () => {
+    stopCamera();
     setImage(null);
     setPreview(null);
     setResult(null);
@@ -75,25 +82,28 @@ const AiDetectionPage = () => {
     if (inputRef.current) inputRef.current.value = "";
   };
 
-  const stopCamera = () => {
+  const startCamera = async (mode: "environment" | "user") => {
     streamRef.current?.getTracks().forEach((track) => track.stop());
-    streamRef.current = null;
-    setIsCameraOpen(false);
-  };
-
-  const openCamera = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "environment" },
+        video: { facingMode: mode },
         audio: false,
       });
       streamRef.current = stream;
+      setFacingMode(mode);
       setIsCameraOpen(true);
       setError(null);
+      if (videoRef.current) videoRef.current.srcObject = stream;
     } catch {
+      setIsCameraOpen(false);
       setError("Camera is not available. Please allow camera permission.");
     }
   };
+
+  const openCamera = () => startCamera(facingMode);
+
+  const flipCamera = () =>
+    startCamera(facingMode === "environment" ? "user" : "environment");
 
   useEffect(() => {
     if (isCameraOpen && videoRef.current && streamRef.current) {
@@ -109,11 +119,17 @@ const AiDetectionPage = () => {
 
   const capturePhoto = () => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || video.videoWidth === 0) return;
     const canvas = document.createElement("canvas");
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
-    canvas.getContext("2d")?.drawImage(video, 0, 0);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    if (facingMode === "user") {
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(video, 0, 0);
     canvas.toBlob(
       (blob) => {
         if (!blob) return;
@@ -129,7 +145,7 @@ const AiDetectionPage = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-6rem)] flex flex-col items-center pb-10">
+    <div className="min-h-[calc(100vh-6rem)] flex flex-col items-center px-4 pb-10">
       <div className="text-center mb-6">
         <h1 className="text-4xl font-bold text-ink-black">
           AI Caries Detection
@@ -139,7 +155,7 @@ const AiDetectionPage = () => {
         </p>
       </div>
 
-      <div className="w-full max-w-4xl bg-white rounded-3xl ring-1 ring-black/5 shadow-xl shadow-black/10 p-6 flex flex-col gap-5">
+      <div className="w-full max-w-4xl bg-white rounded-3xl ring-1 ring-black/5 shadow-xl shadow-black/10 p-4 sm:p-6 flex flex-col gap-5">
         {!image && (
           <div
             onClick={() => inputRef.current?.click()}
@@ -153,14 +169,14 @@ const AiDetectionPage = () => {
               setIsDragging(false);
               handleFile(e.dataTransfer.files[0]);
             }}
-            className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-2xl p-4 cursor-pointer transition ${
+            className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-2xl p-4 sm:p-8 cursor-pointer transition ${
               isDragging
                 ? "border-[#538d97] bg-[#538d97]/10"
                 : "border-[#c9d6d2] hover:border-[#538d97] hover:bg-[#538d97]/5"
             }`}
           >
             <FaCloudArrowUp size={40} className="text-[#538d97]" />
-            <p className="font-bold text-ink-black sm:text-[16px] text-sm">
+            <p className="font-bold text-ink-black sm:text-[16px] text-sm text-center">
               Click to upload or drag the image here
             </p>
             <p className="text-sm text-ink-black/50">PNG or JPG teeth photo</p>
@@ -175,32 +191,13 @@ const AiDetectionPage = () => {
         )}
 
         {isCameraOpen && (
-          <div className="flex flex-col items-center gap-4">
-            <video
-              ref={videoRef}
-              autoPlay
-              playsInline
-              muted
-              className="w-full max-w-xl rounded-2xl ring-1 ring-black/5 bg-ink-black"
-            />
-            <div className="flex gap-3 justify-center items-center">
-              <button
-                type="button"
-                onClick={capturePhoto}
-                className="flex items-center gap-2 bg-[#538d97] px-6 py-2 text-cream font-semibold rounded-full hover:bg-[#172b3a] transition duration-300 cursor-pointer"
-              >
-                <FaCamera size={18} />
-                Capture
-              </button>
-              <button
-                type="button"
-                onClick={stopCamera}
-                className="flex items-center gap-2 px-6 py-2 font-semibold rounded-full ring-1 ring-[#c9d6d2] text-ink-black hover:bg-cream transition duration-300 cursor-pointer"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
+          <CameraPreview
+            videoRef={videoRef}
+            facingMode={facingMode}
+            onCapture={capturePhoto}
+            onFlip={flipCamera}
+            onCancel={stopCamera}
+          />
         )}
 
         {error && (
@@ -243,34 +240,15 @@ const AiDetectionPage = () => {
           </div>
         )}
 
-        <div className="flex gap-0.5 sm:gap-3 justify-center items-center">
-          <button
-            onClick={() => image && handleDetect(image)}
-            disabled={!image || isLoading}
-            className="flex items-center gap-2 sm:flex-row flex-col bg-[#538d97] px-4 sm-text-[16px] text-sm sm:px-6 py-2 text-cream font-semibold rounded-full hover:bg-[#172b3a] transition duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <FaMagnifyingGlass />
-            {isLoading ? "Detecting..." : "Detect caries"}
-          </button>
-          <button
-            type="button"
-            aria-label="Take a photo"
-            onClick={openCamera}
-            className="flex items-center gap-2 sm:flex-row flex-col px-4 sm-text-[16px] text-sm sm:px-6 py-2 font-semibold rounded-full bg-[#538d97] text-cream justify-center shadow-lg shadow-black/20 hover:bg-[#172b3a] hover:scale-105 active:scale-95 transition duration-300 cursor-pointer"
-          >
-            <FaCamera size={18} />
-            Take Photo
-          </button>
-          {(image || result) && (
-            <button
-              onClick={handleReset}
-              className="flex items-center gap-2 sm:flex-row flex-col px-4 sm-text-[16px] text-sm sm:px-6 py-2 font-semibold rounded-full ring-1 ring-[#c9d6d2] text-ink-black hover:bg-cream transition duration-300 cursor-pointer"
-            >
-              <FaRotateRight />
-              New image
-            </button>
-          )}
-        </div>
+        <ActionButtons
+          hasImage={!!image}
+          hasResult={!!result}
+          isLoading={isLoading}
+          isCameraOpen={isCameraOpen}
+          onDetect={() => image && handleDetect(image)}
+          onOpenCamera={openCamera}
+          onReset={handleReset}
+        />
       </div>
     </div>
   );
